@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.0
+
+- [`f390322`](https://github.com/wraith-executioner-year-2/comfyui-misc/commit/f390322) — :sparkles: Any Split (misc) を追加
+  - LIST / BATCH 入力 `*` を `any_01`, `any_02`, … と `length` (INT) に分解するノードを追加（旧名 `Any List Split (misc)` も互換登録）
+  - `INPUT_IS_LIST` で LIST を一括受け取り、BATCH テンソルは先頭次元で分割
+  - MASK バッチの `[B, 1, H, W]` を `[B, H, W]` に正規化し、下流で次元不整合が起きないようにした
+  - `web/logic/any-split-layout.js` / `any-split-batch.js` と Vitest を追加
+
 ## v0.1.1
 
 - [`77d3a00`](https://github.com/wraith-executioner-year-2/comfyui-misc/commit/77d3a00) — :bug: Any Output Switch で3本目 data 出力に index が流れる不具合を修正

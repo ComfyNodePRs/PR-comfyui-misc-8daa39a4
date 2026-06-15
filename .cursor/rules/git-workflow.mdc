@@ -31,4 +31,5 @@ alwaysApply: true
 ## リリース
 
 - バージョンの正: `pyproject.toml` の `[project].version`
-- 手順: バージョン上げ → コミット `:arrow_up: vX.Y.Z` → **タグ `vX.Y.Z`** → `CHANGELOG.md` 更新コミット（形式は `changelog.mdc`）
+- 手順: バージョン上げ → コミット `:arrow_up: vX.Y.Z` → **タグ `vX.Y.Z`** と **`latest`**（同一コミット） → `CHANGELOG.md` 更新コミット（形式は `changelog.mdc`）
+- タグ `latest` はリリースのたびに付け替える（`git tag -f latest` → push 時は `--tags --force-with-lease`）

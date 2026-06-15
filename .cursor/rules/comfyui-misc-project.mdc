@@ -43,4 +43,4 @@ ComfyUI 用カスタムノード群。キャンバスカテゴリは `misc`。�
 
 - 作業単位でコミットを追加し、内容を記録する（差し戻し可能な粒度）。既存履歴の整理はしない。
 - `git push` / PR はユーザー明示まで行わない。
-- リリース: `pyproject.toml` → `:arrow_up: vX.Y.Z` → タグ → `CHANGELOG.md`。
+- リリース: `pyproject.toml` → `:arrow_up: vX.Y.Z` → タグ `vX.Y.Z` と `latest` → `CHANGELOG.md`。

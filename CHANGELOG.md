@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.2.2
+
+- [`d3d93d4`](https://github.com/wraith-executioner-year-2/comfyui-misc/commit/d3d93d4) — :bug: Any Switch の select_index 空スロット時フォールバックと stabilize 順序を修正
+  - 固定 index の any_* が空のとき最初の非空入力へフォールバック
+  - 自動選択（-1）は any_* を番号順に走査
+  - stabilize で入力本数同期後に select_index を末尾へ移動し、any_02 追加後のリンクずれを防止
+  - 未接続スロットを指す select_index は -1（自動）へ戻す
+  - `test/py/test_any_switch.py` で Python 側スイッチロジックを検証
+- [`667dfe3`](https://github.com/wraith-executioner-year-2/comfyui-misc/commit/667dfe3) — :wrench: Any Switch の any_* 名生成・非空走査を共通化
+  - `formatAnyInputName` / `_first_nonempty_any` を追加
+
 ## v0.2.1
 
 - [`34f88db`](https://github.com/wraith-executioner-year-2/comfyui-misc/commit/34f88db) — :sparkles: Any Split に Send to CPU を追加

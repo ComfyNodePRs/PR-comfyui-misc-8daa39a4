@@ -79,8 +79,9 @@ class MiscAnySwitch:
         """
         実行時に呼ばれる本体。
 
-        select_index >= 0 のときは any_{index+1:02d} を常に採用します。
-        -1 のときは従来どおり、最初の非空 any_* 入力を選びます。
+        select_index >= 0 のときは any_{index+1:02d} を優先します。
+        そのスロットが空のときは、最初の非空 any_* へフォールバックします。
+        select_index == -1 のときは最初の非空 any_* 入力を選びます。
 
         Returns:
             (選ばれた値, 0始まりインデックス)。どれも無ければ (None, -1)
@@ -88,12 +89,17 @@ class MiscAnySwitch:
         if select_index is not None and select_index >= 0:
             key = f"any_{select_index + 1:02d}"
             value = kwargs.get(key) if key in kwargs else None
-            return (value, select_index)
+            if not is_none(value):
+                return (value, select_index)
 
         any_value = None
         selected_index = -1
-        for key, value in kwargs.items():
-            if key.startswith("any_") and not is_none(value):
+        any_items = sorted(
+            ((key, value) for key, value in kwargs.items() if key.startswith("any_")),
+            key=lambda item: _input_index(item[0]),
+        )
+        for key, value in any_items:
+            if not is_none(value):
                 any_value = value
                 selected_index = _input_index(key)
                 break

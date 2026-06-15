@@ -92,8 +92,8 @@ function setupMiscAnySwitch(nodeType) {
   }
 
   nodeType.prototype.stabilize = function () {
-    moveSelectIndexInputToEnd(this)
     this.syncAnyInputCount()
+    moveSelectIndexInputToEnd(this)
 
     let connectedType = null
     for (let i = 0; i < this.inputs.length; i++) {

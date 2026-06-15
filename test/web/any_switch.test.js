@@ -93,5 +93,25 @@ describe("any_switch", () => {
       expect(selectInput.type).toBe("INT")
       expect(node.widgets[0].options.max).toBe(-1)
     })
+
+    it("固定 index の any_* が未接続なら -1（自動）へ戻す", () => {
+      const node = {
+        inputs: [
+          { name: "any_01" },
+          { name: "any_02", link: 1 },
+          { name: SELECT_INDEX_KEY, type: "INT" },
+        ],
+        properties: { select_index: 0 },
+        widgets: [],
+        addWidget(_type, name, value, _cb, options) {
+          const widget = { name, value, options: { ...options } }
+          this.widgets.push(widget)
+          return widget
+        },
+      }
+      syncSelectIndexWidget(node, (n) => computeSelectIndexMax(countAnySwitchInputs(n)))
+      expect(node.properties.select_index).toBe(-1)
+      expect(node.widgets[0].value).toBe(-1)
+    })
   })
 })

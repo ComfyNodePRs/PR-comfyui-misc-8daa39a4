@@ -50,6 +50,13 @@ export function syncSelectIndexWidget(node, getMaxIndex) {
     value = SELECT_INDEX_DEFAULT
   }
   value = Math.min(maxIndex, Math.max(-1, Math.trunc(value)))
+  if (value >= 0) {
+    const targetName = `any_${String(value + 1).padStart(2, "0")}`
+    const targetInput = node.inputs?.find((inp) => inp.name === targetName)
+    if (!targetInput?.link) {
+      value = SELECT_INDEX_DEFAULT
+    }
+  }
   widget.value = value
   node.properties[SELECT_INDEX_KEY] = value
 }

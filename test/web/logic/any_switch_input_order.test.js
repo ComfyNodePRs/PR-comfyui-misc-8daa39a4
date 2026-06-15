@@ -48,5 +48,17 @@ describe("any_switch input order", () => {
       expect(inputsAfterSplice[links[0].target_slot].name).toBe("any_01")
       expect(inputsAfterSplice[links[1].target_slot].name).toBe("any_02")
     })
+
+    it("any_02 追加後に select_index を末尾へ移すと any_02 リンクが正しいスロットへ付く", () => {
+      const inputs = [{ name: "any_01" }, { name: "select_index" }, { name: "any_02" }]
+      const fromIndex = inputs.findIndex((inp) => inp.name === "select_index")
+      const newIndex = inputs.length - 1
+      const [selectInput] = inputs.splice(fromIndex, 1)
+      inputs.push(selectInput)
+
+      const any02LinkSlot = remapInputTargetSlot(fromIndex, newIndex, 2)
+      expect(inputs[any02LinkSlot].name).toBe("any_02")
+      expect(inputs[inputs.length - 1].name).toBe("select_index")
+    })
   })
 })

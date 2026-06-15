@@ -55,6 +55,7 @@ Splits one LIST or BATCH input into dynamic outputs `any_01`, `any_02`, ...
 
 - **Input**
   - `*` (`*`): list or batched value (no type check)
+  - `Send to CPU` (`BOOLEAN`, default `false`): when enabled, moves each split output to CPU via `.to("cpu")`
 - **Output**
   - `any_01`, `any_02`, ... (`*`): one element per slot; output type follows upstream
   - `length` (`INT`): number of elements after split
@@ -69,7 +70,6 @@ Splits one LIST or BATCH input into dynamic outputs `any_01`, `any_02`, ...
 
 - LIST inputs are flattened; BATCH tensors are split along the leading batch dimension.
 - MASK batches in `[B, 1, H, W]` layout are normalized to `[B, H, W]` before split.
-- Legacy node name `Any List Split (misc)` remains registered for older workflows.
 
 ---
 

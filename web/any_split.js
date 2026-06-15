@@ -19,7 +19,6 @@ import { MISC_GRAPH_RESTORE_WINDOW_MS } from "./logic/restore-window.js"
 import { getGraphLink } from "./utils/graph-links.js"
 
 const NODE_CLASS = "Any Split (misc)"
-const LEGACY_NODE_CLASS = "Any List Split (misc)"
 const MIN_DATA_OUTPUTS = 1
 
 const lengthTrailing = {
@@ -107,6 +106,8 @@ function resolveElementType(node) {
 }
 
 function setupAnySplit(nodeType) {
+  nodeType.prototype.serialize_widgets = true
+
   attachStabilizeHooks(nodeType, {
     configureStabilize: "none",
     afterBind(node) {
@@ -165,14 +166,10 @@ function setupAnySplit(nodeType) {
   }
 }
 
-function isAnySplitNode(nodeData) {
-  return nodeData.name === NODE_CLASS || nodeData.name === LEGACY_NODE_CLASS
-}
-
 app.registerExtension({
   name: "comfyui-misc.AnySplit",
   async beforeRegisterNodeDef(nodeType, nodeData) {
-    if (!isAnySplitNode(nodeData)) {
+    if (nodeData.name !== NODE_CLASS) {
       return
     }
 

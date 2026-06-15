@@ -12,13 +12,44 @@ except ImportError:
 from .utils import ByPassNamesTuple, SplitReturnTypes, any_type, get_category, get_name
 
 MIN_DATA_OUTPUTS = 1
-_LEGACY_NAME = get_name("Any List Split")
+SEND_TO_CPU_KEY = "Send to CPU"
+_LEGACY_SEND_TO_CUDA_KEY = "Send to CUDA"
+_CPU_DEVICE = "cpu"
 
 
 def _unwrap_singleton(value):
     """INPUT_IS_LIST 時の hidden 入力ラップを外す。"""
     if isinstance(value, list) and len(value) == 1:
         return value[0]
+    return value
+
+
+def _unwrap_bool(value, default=False):
+    """INPUT_IS_LIST 時の BOOLEAN ウィジェット値を bool にする。"""
+    value = _unwrap_singleton(value)
+    if value is None:
+        return default
+    return bool(value)
+
+
+def _send_value_to_cpu(value):
+    """テンソル・.to 可能オブジェクト・入れ子 dict/list を CPU へ送る。"""
+    if torch is None or value is None:
+        return value
+    if isinstance(value, torch.Tensor):
+        return value.to(_CPU_DEVICE)
+    if isinstance(value, dict):
+        return {key: _send_value_to_cpu(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_send_value_to_cpu(item) for item in value]
+    if isinstance(value, tuple):
+        return tuple(_send_value_to_cpu(item) for item in value)
+    to_device = getattr(value, "to", None)
+    if callable(to_device):
+        try:
+            return to_device(_CPU_DEVICE)
+        except (RuntimeError, TypeError, AttributeError):
+            return value
     return value
 
 
@@ -148,6 +179,7 @@ class MiscAnySplit:
         return {
             "required": {
                 "*": (any_type,),
+                SEND_TO_CPU_KEY: ("BOOLEAN", {"default": False}),
             },
             "hidden": {
                 "prompt": "PROMPT",
@@ -163,8 +195,13 @@ class MiscAnySplit:
     def split(self, *, prompt=None, unique_id=None, **kwargs):
         prompt = _unwrap_singleton(prompt)
         unique_id = _unwrap_singleton(unique_id)
+        send_to_cpu = _unwrap_bool(
+            kwargs.get(SEND_TO_CPU_KEY, kwargs.get(_LEGACY_SEND_TO_CUDA_KEY, False)),
+        )
 
         items = _expand_batch_input(_normalize_list_input(kwargs.get("*")))
+        if send_to_cpu:
+            items = [_send_value_to_cpu(item) for item in items]
         length = len(items)
 
         if not items:
@@ -184,10 +221,8 @@ class MiscAnySplit:
 
 NODE_CLASS_MAPPINGS = {
     MiscAnySplit.NAME: MiscAnySplit,
-    _LEGACY_NAME: MiscAnySplit,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
     MiscAnySplit.NAME: MiscAnySplit.NAME,
-    _LEGACY_NAME: MiscAnySplit.NAME,
 }

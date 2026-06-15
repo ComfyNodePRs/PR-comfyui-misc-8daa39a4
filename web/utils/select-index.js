@@ -1,5 +1,7 @@
 /** Any Switch / Any Output Switch 共通の select_index プロパティ */
 
+import { formatAnyInputName } from "../logic/any-switch-inputs.js"
+
 export const SELECT_INDEX_KEY = "select_index"
 export const SELECT_INDEX_DEFAULT = -1
 
@@ -51,8 +53,7 @@ export function syncSelectIndexWidget(node, getMaxIndex) {
   }
   value = Math.min(maxIndex, Math.max(-1, Math.trunc(value)))
   if (value >= 0) {
-    const targetName = `any_${String(value + 1).padStart(2, "0")}`
-    const targetInput = node.inputs?.find((inp) => inp.name === targetName)
+    const targetInput = node.inputs?.find((inp) => inp.name === formatAnyInputName(value))
     if (!targetInput?.link) {
       value = SELECT_INDEX_DEFAULT
     }

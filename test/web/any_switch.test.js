@@ -96,11 +96,7 @@ describe("any_switch", () => {
 
     it("固定 index の any_* が未接続なら -1（自動）へ戻す", () => {
       const node = {
-        inputs: [
-          { name: "any_01" },
-          { name: "any_02", link: 1 },
-          { name: SELECT_INDEX_KEY, type: "INT" },
-        ],
+        inputs: [{ name: "any_01" }, { name: "any_02", link: 1 }, { name: SELECT_INDEX_KEY, type: "INT" }],
         properties: { select_index: 0 },
         widgets: [],
         addWidget(_type, name, value, _cb, options) {

@@ -18,6 +18,14 @@ export function parseAnyInputIndex(name) {
 }
 
 /**
+ * @param {number} zeroBasedIndex 0 始まりの any_* インデックス
+ * @returns {string} any_01 形式のスロット名
+ */
+export function formatAnyInputName(zeroBasedIndex) {
+  return `any_${String(zeroBasedIndex + 1).padStart(2, "0")}`
+}
+
+/**
  * 接続済みの最後の any_* + 1 本（未接続なら minCount のみ）。
  *
  * @param {Array<{ name?: string, link?: unknown }>} inputs

@@ -37,16 +37,29 @@ def is_none(value):
 
 
 def _input_index(key: str) -> int:
-    """
-    スロット名 any_03 → インデックス 2（0始まり）に変換します。
+    """スロット名 any_03 → 0 始まりインデックス 2。"""
+    return int(key.split("_", 1)[1]) - 1
 
-    Args:
-        key: any_XX 形式のキー名
+
+def _sorted_any_items(kwargs):
+    """kwargs 内の any_* をスロット番号順に並べた (key, value) の列。"""
+    return sorted(
+        ((key, value) for key, value in kwargs.items() if key.startswith("any_")),
+        key=lambda item: _input_index(item[0]),
+    )
+
+
+def _first_nonempty_any(kwargs):
+    """
+    最初の非空 any_* を返す。
 
     Returns:
-        0始まりのインデックス
+        (value, 0 始まり index)。見つからなければ (None, -1)
     """
-    return int(key.split("_", 1)[1]) - 1
+    for key, value in _sorted_any_items(kwargs):
+        if not is_none(value):
+            return (value, _input_index(key))
+    return (None, -1)
 
 
 class MiscAnySwitch:
@@ -92,18 +105,7 @@ class MiscAnySwitch:
             if not is_none(value):
                 return (value, select_index)
 
-        any_value = None
-        selected_index = -1
-        any_items = sorted(
-            ((key, value) for key, value in kwargs.items() if key.startswith("any_")),
-            key=lambda item: _input_index(item[0]),
-        )
-        for key, value in any_items:
-            if not is_none(value):
-                any_value = value
-                selected_index = _input_index(key)
-                break
-        return (any_value, selected_index)
+        return _first_nonempty_any(kwargs)
 
 
 # ComfyUI がカスタムノードを読み込むときに参照する辞書

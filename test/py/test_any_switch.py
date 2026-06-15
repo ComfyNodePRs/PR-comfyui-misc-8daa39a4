@@ -1,9 +1,8 @@
-"""Any Switch (misc) Python スイッチロジック（ComfyUI 不要）"""
+"""Any Switch (misc) の switch ロジック（ComfyUI 不要）"""
 
 import unittest
 
 from py.any_switch import MiscAnySwitch
-
 
 class TestMiscAnySwitch(unittest.TestCase):
     def setUp(self):

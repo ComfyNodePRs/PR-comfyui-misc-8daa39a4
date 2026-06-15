@@ -16,13 +16,17 @@ import {
   moveSelectIndexInputToEnd,
   rerouteNonIntLinkFromSelectIndex,
 } from "./utils/any-switch-input-order.js"
-import { ANY_SWITCH_DATA_OUTPUT_SLOT, getDesiredAnyInputCount } from "./logic/any-switch-inputs.js"
+import {
+  ANY_SWITCH_DATA_OUTPUT_SLOT,
+  formatAnyInputName,
+  getDesiredAnyInputCount,
+} from "./logic/any-switch-inputs.js"
 
 const NODE_CLASS = "Any Switch (misc)"
 const MIN_ANY_INPUTS = 1
 
 const DEFAULT_ANY_INPUTS = Object.fromEntries(
-  Array.from({ length: MIN_ANY_INPUTS }, (_, i) => [`any_${String(i + 1).padStart(2, "0")}`, ["*"]]),
+  Array.from({ length: MIN_ANY_INPUTS }, (_, i) => [formatAnyInputName(i), ["*"]]),
 )
 
 function applyOutputLabels(output, nodeType, connectedType) {
@@ -69,8 +73,7 @@ function setupMiscAnySwitch(nodeType) {
 
   nodeType.prototype.addAnyInput = function (num = 1) {
     for (let i = 0; i < num; i++) {
-      const next = countAnySwitchInputs(this) + 1
-      this.addInput(`any_${String(next).padStart(2, "0")}`, this.nodeType || "*")
+      this.addInput(formatAnyInputName(countAnySwitchInputs(this)), this.nodeType || "*")
     }
   }
 

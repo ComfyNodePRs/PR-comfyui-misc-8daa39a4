@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.1
+
+- [`34f88db`](https://github.com/wraith-executioner-year-2/comfyui-misc/commit/34f88db) — :sparkles: Any Split に Send to CPU を追加
+  - `Send to CPU` BOOLEAN で分割後の各 `any_*` 出力を `.to("cpu")` で CPU へ転送（未保存の `Send to CUDA` ウィジェット名も読取互換）
+  - 旧名 `Any List Split (misc)` の `NODE_CLASS_MAPPINGS` 二重登録を削除し、ノード検索で Any Split が2件出る問題を解消
+
 ## v0.2.0
 
 - [`f390322`](https://github.com/wraith-executioner-year-2/comfyui-misc/commit/f390322) — :sparkles: Any Split (misc) を追加

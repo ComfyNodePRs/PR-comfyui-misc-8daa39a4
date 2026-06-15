@@ -49,7 +49,31 @@ Routes one input to one of dynamic outputs `any_01`, `any_02`, ...
 
 ---
 
-### 3) Combine Primitives (misc)
+### 3) Any Split (misc)
+
+Splits one LIST or BATCH input into dynamic outputs `any_01`, `any_02`, ...
+
+- **Input**
+  - `*` (`*`): list or batched value (no type check)
+- **Output**
+  - `any_01`, `any_02`, ... (`*`): one element per slot; output type follows upstream
+  - `length` (`INT`): number of elements after split
+
+**How to use**
+
+1. Connect a LIST output (e.g. from a list node) or a BATCH value (e.g. batched IMAGE / MASK) to `*`.
+2. Wire each downstream consumer to `any_*` outputs.
+3. Use `length` when the element count is needed downstream.
+
+**Notes**
+
+- LIST inputs are flattened; BATCH tensors are split along the leading batch dimension.
+- MASK batches in `[B, 1, H, W]` layout are normalized to `[B, H, W]` before split.
+- Legacy node name `Any List Split (misc)` remains registered for older workflows.
+
+---
+
+### 4) Combine Primitives (misc)
 
 Combines primitive values into a single `combined` package.
 
@@ -69,7 +93,7 @@ Combines primitive values into a single `combined` package.
 
 ---
 
-### 4) Split Primitives (misc)
+### 5) Split Primitives (misc)
 
 Unpacks `combined` produced by `Combine Primitives (misc)`.
 
@@ -88,7 +112,7 @@ Unpacks `combined` produced by `Combine Primitives (misc)`.
 
 ---
 
-### 5) ForEach (misc)
+### 6) ForEach (misc)
 
 Unpacks `combined` and runs downstream nodes once per primitive value (ComfyUI list execution).
 
@@ -104,7 +128,7 @@ Unpacks `combined` and runs downstream nodes once per primitive value (ComfyUI l
 
 ---
 
-### 6) End ForEach (misc)
+### 7) End ForEach (misc)
 
 Collects per-iteration results from the loop body into `combined` again.
 

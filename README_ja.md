@@ -49,7 +49,31 @@
 
 ---
 
-### 3) Combine Primitives (misc)
+### 3) Any Split (misc)
+
+LIST 型または BATCH 型の入力 `*` を、`any_01`, `any_02`, ... に分解します。
+
+- **入力**
+  - `*` (`*`): リストまたはバッチ値（型チェックなし）
+- **出力**
+  - `any_01`, `any_02`, ... (`*`): 要素ごとの出力（型は上流に追従）
+  - `length` (`INT`): 分解後の要素数
+
+**使い方**
+
+1. LIST 出力（リスト系ノードなど）または BATCH 値（IMAGE / MASK のバッチなど）を `*` に接続します。
+2. 下流ノードを `any_*` 出力へ接続します。
+3. 要素数が必要なら `length` を利用します。
+
+**補足**
+
+- LIST は平坦化して分解します。BATCH テンソルは先頭次元で分割します。
+- MASK バッチの `[B, 1, H, W]` は分割前に `[B, H, W]` に正規化します。
+- 旧ノード名 `Any List Split (misc)` は既存ワークフロー用に登録を残しています。
+
+---
+
+### 4) Combine Primitives (misc)
 
 複数の Primitive 値を 1 つの `combined` パッケージにまとめます。
 
@@ -69,7 +93,7 @@
 
 ---
 
-### 4) Split Primitives (misc)
+### 5) Split Primitives (misc)
 
 `Combine Primitives (misc)` の `combined` を分解して取り出します。
 
@@ -88,7 +112,7 @@
 
 ---
 
-### 5) ForEach (misc)
+### 6) ForEach (misc)
 
 `combined` を展開し、下流ノードを要素ごとに繰り返し実行します（ComfyUI のリスト実行）。
 
@@ -104,7 +128,7 @@
 
 ---
 
-### 6) End ForEach (misc)
+### 7) End ForEach (misc)
 
 ループ本体の結果を再び `combined` にまとめます。
 

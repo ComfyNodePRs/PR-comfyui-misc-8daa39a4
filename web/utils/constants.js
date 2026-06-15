@@ -69,6 +69,7 @@ export const COMBINED_PRIMITIVES_TYPE = PRIMITIVES_TYPE
 
 export const COMBINE_PRIMITIVES_NODE_CLASS = "Combine Primitives (misc)"
 export const SPLIT_PRIMITIVES_NODE_CLASS = "Split Primitives (misc)"
+export const ANY_SPLIT_NODE_CLASS = "Any Split (misc)"
 export const FOREACH_NODE_CLASS = "ForEach (misc)"
 export const END_FOREACH_NODE_CLASS = "End ForEach (misc)"
 

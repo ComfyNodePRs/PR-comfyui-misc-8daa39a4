@@ -13,6 +13,7 @@ ComfyUI 用カスタムノード群。キャンバスカテゴリは `misc`。�
 |--------|------|
 | Any Switch (misc) | 可変 `any_*` 入力から1本選択 |
 | Any Output Switch (misc) | 1入力を可変 `any_*` 出力へ分配 |
+| Any Split (misc) | LIST / BATCH 入力を可変 `any_*` 出力へ分解 |
 | Combine / Split Primitives (misc) | プリミティブの `combined` (PRIMITIVES) パック/アンパック |
 | ForEach / End ForEach (misc) | `combined` を要素ごとにループ実行し再結合 |
 
